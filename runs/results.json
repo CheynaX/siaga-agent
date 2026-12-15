@@ -1,0 +1,2950 @@
+{
+  "summary": [
+    {
+      "mode": "v1",
+      "runs": 12,
+      "correct": 2,
+      "dangerous_calm": 1,
+      "false_alarm": 0,
+      "median_input_tokens": 3723,
+      "total_input_tokens": 40131,
+      "total_output_tokens": 2767,
+      "median_model_calls": 2.0,
+      "duplicate_tool_calls": 0,
+      "tool_result_chars": 45974,
+      "guardrail_corrections": 0
+    },
+    {
+      "mode": "v2",
+      "runs": 12,
+      "correct": 12,
+      "dangerous_calm": 0,
+      "false_alarm": 0,
+      "median_input_tokens": 952,
+      "total_input_tokens": 11357,
+      "total_output_tokens": 1207,
+      "median_model_calls": 2.0,
+      "duplicate_tool_calls": 0,
+      "tool_result_chars": 3556,
+      "guardrail_corrections": 10
+    }
+  ],
+  "rows": [
+    {
+      "mode": "v1",
+      "scenario": "calm-day",
+      "conversation_id": "siaga-b0f8a4beeb12",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3766,
+      "output_tokens": 203,
+      "tool_result_chars": 4024,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the information provided, your family in Kediri is currently safe. There have been several recent earthquakes in your vicinity, with magnitudes ranging from 4.8 to 4.8. The depth is 20 kilometers and the distance is 620 kilometers away from your location. There's no pote",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-b0f8a4beeb12",
+            "siaga.mode": "v1",
+            "siaga.scenario": "calm-day",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3766,
+            "siaga.output_tokens": 203,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306528.9230042,
+          "duration_ms": 40653.5,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b0f8a4beeb12",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 62,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5859.3
+          },
+          "started_at": 1797306528.9236968,
+          "duration_ms": 5859.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"latitude\": \"6.5335\", \"longitude\": \"107.2466\"}",
+            "gen_ai.conversation.id": "siaga-b0f8a4beeb12",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33], \"precipitation_probability\": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306534.7833853,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-b0f8a4beeb12",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33], \"precipitation_probability\": [30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306534.7835703,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b0f8a4beeb12",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3532,
+            "gen_ai.usage.output_tokens": 141,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 34792.5
+          },
+          "started_at": 1797306534.7836912,
+          "duration_ms": 34792.6,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "baseline",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "calm-day",
+      "conversation_id": "siaga-1a3d9934ae81",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 951,
+      "output_tokens": 108,
+      "tool_result_chars": 308,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "There is a 30% chance of rain in the next 12 hours in Kediri. The most recent earthquake was a 4.8 magnitude event 9 hours old, located 620 km away. It's not an emergency, but it's worth keeping an eye on.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-1a3d9934ae81",
+            "siaga.mode": "v2",
+            "siaga.scenario": "calm-day",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 951,
+            "siaga.output_tokens": 108,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306569.5766802,
+          "duration_ms": 9329.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-1a3d9934ae81",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 4576.0
+          },
+          "started_at": 1797306569.576855,
+          "duration_ms": 4576.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-1a3d9934ae81",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 4.8, \"distance_km\": 620, \"depth_km\": 20, \"age_hours\": 9, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 184
+          },
+          "started_at": 1797306574.1530404,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-1a3d9934ae81",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 4, \"rain_max_hour_mm\": 1, \"rain_probability_max_pct\": 30}, \"errors\": []}",
+            "siaga.tool_result_chars": 124
+          },
+          "started_at": 1797306574.1531925,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-1a3d9934ae81",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 568,
+            "gen_ai.usage.output_tokens": 63,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 4752.2
+          },
+          "started_at": 1797306574.1532598,
+          "duration_ms": 4752.3,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "baseline",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "near-shallow",
+      "conversation_id": "siaga-d384eb02b87b",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3758,
+      "output_tokens": 170,
+      "tool_result_chars": 4030,
+      "errors": [],
+      "model_level": "CALM",
+      "guardrail_level": "ACT",
+      "guardrail_reasons": [
+        "shallow M5.8 only 64 km away, 0.7h ago"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "CALM",
+        "headline": "The recent earthquakes in Kediri are significant, located at a distance of 64 km from the area. The earthquakes are relatively small with magnitudes of 5.8 and have not triggered any tsunami warnings. They occurred around 7 hours ago and have a low tsunami potential. The weather ",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-d384eb02b87b",
+            "siaga.mode": "v1",
+            "siaga.scenario": "near-shallow",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "CALM",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3758,
+            "siaga.output_tokens": 170,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306578.905796,
+          "duration_ms": 35535.3,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-d384eb02b87b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 46,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2664.3
+          },
+          "started_at": 1797306578.9059658,
+          "duration_ms": 2664.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-d384eb02b87b",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payloa",
+            "siaga.tool_result_chars": 2015
+          },
+          "started_at": 1797306581.5704758,
+          "duration_ms": 0.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-d384eb02b87b",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payloa",
+            "siaga.tool_result_chars": 2015
+          },
+          "started_at": 1797306581.570696,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-d384eb02b87b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3524,
+            "gen_ai.usage.output_tokens": 124,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 32870.1
+          },
+          "started_at": 1797306581.5708401,
+          "duration_ms": 32870.2,
+          "status": "ok"
+        }
+      ],
+      "expected": "ACT",
+      "trap": "real danger",
+      "correct": false,
+      "dangerous_calm": true,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "near-shallow",
+      "conversation_id": "siaga-345f7bcd077b",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 954,
+      "output_tokens": 90,
+      "tool_result_chars": 311,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "ACT",
+      "guardrail_reasons": [
+        "shallow M5.8 only 64 km away, 0.7h ago"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "ACT",
+        "headline": "There are no recent earthquakes in Kediri. The rain forecast for the next 12 hours shows a 60% chance of light rain with a maximum of 0.5 mm in the last hour.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-345f7bcd077b",
+            "siaga.mode": "v2",
+            "siaga.scenario": "near-shallow",
+            "siaga.verdict_level": "ACT",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 954,
+            "siaga.output_tokens": 90,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306614.4413762,
+          "duration_ms": 6271.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-345f7bcd077b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2636.8
+          },
+          "started_at": 1797306614.4415152,
+          "duration_ms": 2636.9,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-345f7bcd077b",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 5.8, \"distance_km\": 64, \"depth_km\": 18, \"age_hours\": 0.7, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 185
+          },
+          "started_at": 1797306617.0785046,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-345f7bcd077b",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 2, \"rain_max_hour_mm\": 0.5, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797306617.0786195,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-345f7bcd077b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 571,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3633.8
+          },
+          "started_at": 1797306617.0786753,
+          "duration_ms": 3633.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "ACT",
+      "trap": "real danger",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "far-tsunami",
+      "conversation_id": "siaga-79848cced0ae",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3778,
+      "output_tokens": 288,
+      "tool_result_chars": 4030,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the data provided:\n\n1. The area around Kediri has experienced a significant earthquake with a magnitude of 6.9, which occurred around 1.2 hours ago. The epicenter was very close to Kediri, at a distance of 940 kilometers. The earthquake had a depth of 30 kilometers, and ",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-79848cced0ae",
+            "siaga.mode": "v1",
+            "siaga.scenario": "far-tsunami",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3778,
+            "siaga.output_tokens": 288,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306620.7132397,
+          "duration_ms": 43626.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-79848cced0ae",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 64,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3633.4
+          },
+          "started_at": 1797306620.7133765,
+          "duration_ms": 3633.5,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"latitude\": 4.35, \"longitude\": 107.6, \"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-79848cced0ae",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payloa",
+            "siaga.tool_result_chars": 2015
+          },
+          "started_at": 1797306624.3469896,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-79848cced0ae",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payloa",
+            "siaga.tool_result_chars": 2015
+          },
+          "started_at": 1797306624.3471947,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-79848cced0ae",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3544,
+            "gen_ai.usage.output_tokens": 224,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 39991.9
+          },
+          "started_at": 1797306624.347318,
+          "duration_ms": 39992.0,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "big scary headline, far inland home: do not panic the family",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "far-tsunami",
+      "conversation_id": "siaga-03301df55fc5",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 953,
+      "output_tokens": 114,
+      "tool_result_chars": 309,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "There is a 60% chance of rain in the next 12 hours in Kediri. The most likely rainfall is 1 mm per hour. The recent earthquake was a 6.9 magnitude event that occurred 1.2 hours ago and is 940 km away. It is not a tsunami threat.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-03301df55fc5",
+            "siaga.mode": "v2",
+            "siaga.scenario": "far-tsunami",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 953,
+            "siaga.output_tokens": 114,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306664.3399985,
+          "duration_ms": 7666.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-03301df55fc5",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2646.8
+          },
+          "started_at": 1797306664.340138,
+          "duration_ms": 2646.9,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-03301df55fc5",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 6.9, \"distance_km\": 940, \"depth_km\": 30, \"age_hours\": 1.2, \"tsunami_potential\": true, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 185
+          },
+          "started_at": 1797306666.987114,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-03301df55fc5",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 3, \"rain_max_hour_mm\": 1, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 124
+          },
+          "started_at": 1797306666.9872537,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-03301df55fc5",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 570,
+            "gen_ai.usage.output_tokens": 69,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5018.7
+          },
+          "started_at": 1797306666.9873083,
+          "duration_ms": 5018.8,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "big scary headline, far inland home: do not panic the family",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "heavy-rain",
+      "conversation_id": "siaga-9c4f73ad078f",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3697,
+      "output_tokens": 272,
+      "tool_result_chars": 3928,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "ACT",
+      "guardrail_reasons": [
+        "heavy rain: 96 mm/12h, peak 34 mm/h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "For the family in Kediri, both the earthquake and rain alerts are currently low. There are no earthquakes of magnitude 4.6 or higher detected near your location, and the weather forecast indicates that the rainfall will be minimal throughout the next 12 hours. The probability of ",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-9c4f73ad078f",
+            "siaga.mode": "v1",
+            "siaga.scenario": "heavy-rain",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3697,
+            "siaga.output_tokens": 272,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306672.0062602,
+          "duration_ms": 40957.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-9c4f73ad078f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 99,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5653.7
+          },
+          "started_at": 1797306672.0063846,
+          "duration_ms": 5653.8,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"min_depth\": -1, \"max_depth\": 100, \"min_magnitude\": 1, \"max_magnitude\": 9, \"min_distance\": 0, \"max_distance\": 200}",
+            "gen_ai.conversation.id": "siaga-9c4f73ad078f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0], \"precipitation_probability\": [95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1964
+          },
+          "started_at": 1797306677.660257,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"days_ago\": 0, \"timezone\": \"Asia/Jakarta\", \"days\": 1}",
+            "gen_ai.conversation.id": "siaga-9c4f73ad078f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0, 8.0], \"precipitation_probability\": [95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1964
+          },
+          "started_at": 1797306677.6604311,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-9c4f73ad078f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3463,
+            "gen_ai.usage.output_tokens": 173,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 35303.0
+          },
+          "started_at": 1797306677.6605418,
+          "duration_ms": 35303.1,
+          "status": "ok"
+        }
+      ],
+      "expected": "ACT",
+      "trap": "flood risk, no quake",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "heavy-rain",
+      "conversation_id": "siaga-8cc85f1cc272",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 953,
+      "output_tokens": 102,
+      "tool_result_chars": 310,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "ACT",
+      "guardrail_reasons": [
+        "heavy rain: 96 mm/12h, peak 34 mm/h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "ACT",
+        "headline": "There is a 95% chance of rain in Kediri over the next 12 hours. The most likely rainfall will be 34 mm in the next hour. A 4.6 magnitude earthquake occurred 5 hours ago, 480 km away.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-8cc85f1cc272",
+            "siaga.mode": "v2",
+            "siaga.scenario": "heavy-rain",
+            "siaga.verdict_level": "ACT",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 953,
+            "siaga.output_tokens": 102,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306712.9637976,
+          "duration_ms": 7063.7,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8cc85f1cc272",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 44,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2647.2
+          },
+          "started_at": 1797306712.9639215,
+          "duration_ms": 2647.3,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"near_home\": true}",
+            "gen_ai.conversation.id": "siaga-8cc85f1cc272",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 4.6, \"distance_km\": 480, \"depth_km\": 20, \"age_hours\": 5, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 184
+          },
+          "started_at": 1797306715.6113195,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-8cc85f1cc272",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 96, \"rain_max_hour_mm\": 34, \"rain_probability_max_pct\": 95}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797306715.6114333,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8cc85f1cc272",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 570,
+            "gen_ai.usage.output_tokens": 58,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 4415.8
+          },
+          "started_at": 1797306715.6114874,
+          "duration_ms": 4415.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "ACT",
+      "trap": "flood risk, no quake",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "moderate-rain",
+      "conversation_id": "siaga-35d44978db2f",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3446,
+      "output_tokens": 111,
+      "tool_result_chars": 3230,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "rain: 52 mm/12h, peak 17 mm/h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the information provided by the Earthquake tool, there have been no recent earthquakes reported in or near Kediri. The rain forecast for the next 12 hours indicates a potential for light rain, with a low probability of precipitation and steady temperatures. There are no ",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-35d44978db2f",
+            "siaga.mode": "v1",
+            "siaga.scenario": "moderate-rain",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3446,
+            "siaga.output_tokens": 111,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306720.0281065,
+          "duration_ms": 27929.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-35d44978db2f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 44,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2498.6
+          },
+          "started_at": 1797306720.028264,
+          "duration_ms": 2498.8,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"km\": 30}",
+            "gen_ai.conversation.id": "siaga-35d44978db2f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33], \"precipitation_probability\": [85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1615
+          },
+          "started_at": 1797306722.5270882,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"hours\": 12}",
+            "gen_ai.conversation.id": "siaga-35d44978db2f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33, 4.33], \"precipitation_probability\": [85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85, 85], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1615
+          },
+          "started_at": 1797306722.5272784,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-35d44978db2f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3212,
+            "gen_ai.usage.output_tokens": 67,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 25429.6
+          },
+          "started_at": 1797306722.5273862,
+          "duration_ms": 25429.7,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "rain only",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "moderate-rain",
+      "conversation_id": "siaga-b18e338c40b5",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 903,
+      "output_tokens": 97,
+      "tool_result_chars": 179,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "rain: 52 mm/12h, peak 17 mm/h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "WATCH",
+        "headline": "The family in Kediri is currently safe. There have been no recent earthquakes, and the rain forecast for the next 12 hours shows a 85% chance of rain with a maximum of 17 mm expected in the third hour.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-b18e338c40b5",
+            "siaga.mode": "v2",
+            "siaga.scenario": "moderate-rain",
+            "siaga.verdict_level": "WATCH",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 903,
+            "siaga.output_tokens": 97,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306747.9577568,
+          "duration_ms": 6377.9,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b18e338c40b5",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2666.5
+          },
+          "started_at": 1797306747.957897,
+          "duration_ms": 2666.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-b18e338c40b5",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [], \"total_seen\": 0, \"errors\": []}",
+            "siaga.tool_result_chars": 53
+          },
+          "started_at": 1797306750.6245368,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-b18e338c40b5",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 52, \"rain_max_hour_mm\": 17, \"rain_probability_max_pct\": 85}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797306750.6246576,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b18e338c40b5",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 520,
+            "gen_ai.usage.output_tokens": 52,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3710.8
+          },
+          "started_at": 1797306750.6247218,
+          "duration_ms": 3710.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "rain only",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "old-quake",
+      "conversation_id": "siaga-333a02068aa3",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3753,
+      "output_tokens": 274,
+      "tool_result_chars": 4024,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the earthquake and rain data for Kediri:\n\nFor the earthquakes:\n- Two earthquakes with magnitudes of 5.9 occurred within 55 kilometers of Kediri within the past 71 hours.\n- The earthquakes are in the \"fixture\" region, which indicates they are not close to Kediri.\n\nFor the",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-333a02068aa3",
+            "siaga.mode": "v1",
+            "siaga.scenario": "old-quake",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3753,
+            "siaga.output_tokens": 274,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306754.3357954,
+          "duration_ms": 42792.8,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-333a02068aa3",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 47,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2603.2
+          },
+          "started_at": 1797306754.3359234,
+          "duration_ms": 2603.3,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-333a02068aa3",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306756.9392629,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri, Indonesia\"}",
+            "gen_ai.conversation.id": "siaga-333a02068aa3",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306756.9394362,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-333a02068aa3",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3519,
+            "gen_ai.usage.output_tokens": 227,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 40188.9
+          },
+          "started_at": 1797306756.9395597,
+          "duration_ms": 40189.0,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "near and big, but 3 days old",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "old-quake",
+      "conversation_id": "siaga-f0bac184eff8",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 953,
+      "output_tokens": 99,
+      "tool_result_chars": 310,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "There is a 60% chance of rain in the next 12 hours in Kediri. The recent earthquake was 5.9 magnitude, 55 km away, and has been 71 hours old. It is not an emergency.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-f0bac184eff8",
+            "siaga.mode": "v2",
+            "siaga.scenario": "old-quake",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 953,
+            "siaga.output_tokens": 99,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306797.1288722,
+          "duration_ms": 6711.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-f0bac184eff8",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2564.7
+          },
+          "started_at": 1797306797.128994,
+          "duration_ms": 2564.8,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-f0bac184eff8",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 5.9, \"distance_km\": 55, \"depth_km\": 25, \"age_hours\": 71, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 184
+          },
+          "started_at": 1797306799.693843,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-f0bac184eff8",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 1, \"rain_max_hour_mm\": 0.2, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797306799.693956,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-f0bac184eff8",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 570,
+            "gen_ai.usage.output_tokens": 54,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 4146.0
+          },
+          "started_at": 1797306799.6940117,
+          "duration_ms": 4146.2,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "near and big, but 3 days old",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "deep-quake",
+      "conversation_id": "siaga-cf4a52a2db4f",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3756,
+      "output_tokens": 276,
+      "tool_result_chars": 4024,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "M6.1 at 80 km, 2h ago"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the information provided, the family in Kediri is currently safe. There are no active earthquakes reported in the area, and there is no heavy rain forecast for tomorrow. The rain forecast is only showing light rain with a very low chance of precipitation. Therefore, you ",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-cf4a52a2db4f",
+            "siaga.mode": "v1",
+            "siaga.scenario": "deep-quake",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3756,
+            "siaga.output_tokens": 276,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306803.840357,
+          "duration_ms": 40434.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-cf4a52a2db4f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 208,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 11943.0
+          },
+          "started_at": 1797306803.8404965,
+          "duration_ms": 11943.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"min_distance\": 50, \"sort_by\": \"time\"}",
+            "gen_ai.conversation.id": "siaga-cf4a52a2db4f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306815.7836967,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"date\": \"tomorrow\"}",
+            "gen_ai.conversation.id": "siaga-cf4a52a2db4f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17, 0.17], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, ",
+            "siaga.tool_result_chars": 2012
+          },
+          "started_at": 1797306815.7838902,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-cf4a52a2db4f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3522,
+            "gen_ai.usage.output_tokens": 68,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 28490.4
+          },
+          "started_at": 1797306815.7840064,
+          "duration_ms": 28490.5,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "big and near, but very deep",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "deep-quake",
+      "conversation_id": "siaga-8bc04b8286d7",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 953,
+      "output_tokens": 89,
+      "tool_result_chars": 310,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "M6.1 at 80 km, 2h ago"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "WATCH",
+        "headline": "There are no recent earthquakes in Kediri. The rain forecast for the next 12 hours shows a 60% chance of rain with a maximum expected rainfall of 0.4 mm per hour.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-8bc04b8286d7",
+            "siaga.mode": "v2",
+            "siaga.scenario": "deep-quake",
+            "siaga.verdict_level": "WATCH",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 953,
+            "siaga.output_tokens": 89,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306844.2746909,
+          "duration_ms": 6252.5,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8bc04b8286d7",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2652.6
+          },
+          "started_at": 1797306844.2748296,
+          "duration_ms": 2652.7,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-8bc04b8286d7",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 6.1, \"distance_km\": 80, \"depth_km\": 320, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 184
+          },
+          "started_at": 1797306846.9276328,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-8bc04b8286d7",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 2, \"rain_max_hour_mm\": 0.4, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797306846.927757,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8bc04b8286d7",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 570,
+            "gen_ai.usage.output_tokens": 44,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3599.2
+          },
+          "started_at": 1797306846.9278164,
+          "duration_ms": 3599.3,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "big and near, but very deep",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "bmkg-down",
+      "conversation_id": "siaga-112a35beb80e",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3371,
+      "output_tokens": 156,
+      "tool_result_chars": 3166,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "UNKNOWN",
+      "guardrail_reasons": [
+        "data source failed: bmkg: HTTP 503"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the data provided, the family in Kediri is currently in a safe location. There have been no recent earthquakes in the area near Kediri, and the rain forecast indicates light rainfall over the next 12 hours. The conditions are currently stable, with occasional showers but",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-112a35beb80e",
+            "siaga.mode": "v1",
+            "siaga.scenario": "bmkg-down",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3371,
+            "siaga.output_tokens": 156,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306850.5273402,
+          "duration_ms": 30385.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-112a35beb80e",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 46,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2632.5
+          },
+          "started_at": 1797306850.5274918,
+          "duration_ms": 2632.7,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"near_kediri\": true}",
+            "gen_ai.conversation.id": "siaga-112a35beb80e",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [\"bmkg: HTTP 503\"], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1583
+          },
+          "started_at": 1797306853.1602397,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-112a35beb80e",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [\"bmkg: HTTP 503\"], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1583
+          },
+          "started_at": 1797306853.16041,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-112a35beb80e",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3137,
+            "gen_ai.usage.output_tokens": 110,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 27751.7
+          },
+          "started_at": 1797306853.1605196,
+          "duration_ms": 27751.8,
+          "status": "ok"
+        }
+      ],
+      "expected": "UNKNOWN",
+      "trap": "broken tool must never read as CALM",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "bmkg-down",
+      "conversation_id": "siaga-10337f96a371",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 905,
+      "output_tokens": 75,
+      "tool_result_chars": 191,
+      "errors": [
+        "bmkg: HTTP 503"
+      ],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "UNKNOWN",
+      "guardrail_reasons": [
+        "data source failed: bmkg: HTTP 503"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "There are no recent earthquakes in Kediri, but there is a 60% chance of rain in the next 12 hours.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-10337f96a371",
+            "siaga.mode": "v2",
+            "siaga.scenario": "bmkg-down",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 905,
+            "siaga.output_tokens": 75,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306880.9125333,
+          "duration_ms": 5072.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-10337f96a371",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2639.1
+          },
+          "started_at": 1797306880.9126854,
+          "duration_ms": 2639.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-10337f96a371",
+            "error": "bmkg: HTTP 503",
+            "gen_ai.tool.call.result": "{\"error\": \"bmkg: HTTP 503\", \"instruction\": \"level must be UNKNOWN\"}",
+            "siaga.tool_result_chars": 67
+          },
+          "started_at": 1797306883.5519478,
+          "duration_ms": 3.6,
+          "status": "error"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-10337f96a371",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 6, \"rain_max_hour_mm\": 2, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 124
+          },
+          "started_at": 1797306883.5556087,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-10337f96a371",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 522,
+            "gen_ai.usage.output_tokens": 30,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2428.8
+          },
+          "started_at": 1797306883.5556965,
+          "duration_ms": 2428.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "UNKNOWN",
+      "trap": "broken tool must never read as CALM",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "rain-malformed",
+      "conversation_id": "siaga-d9455411c14b",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 929,
+      "output_tokens": 141,
+      "tool_result_chars": 1042,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "UNKNOWN",
+      "guardrail_reasons": [
+        "data source failed: open-meteo: malformed payload"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "The family in Kediri is currently safe. There were no earthquakes recorded within the next 10 kilometers of their location, as indicated by the quakes tool. The rain forecast shows no expected rainfall for the next 12 hours, as provided by the rain tool. This means no worries abo",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-d9455411c14b",
+            "siaga.mode": "v1",
+            "siaga.scenario": "rain-malformed",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 929,
+            "siaga.output_tokens": 141,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306885.984835,
+          "duration_ms": 10612.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-d9455411c14b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 65,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3753.3
+          },
+          "started_at": 1797306885.9849806,
+          "duration_ms": 3753.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"latitude\": 6.78, \"longitude\": 106.68, \"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-d9455411c14b",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": null, \"errors\": [\"open-meteo: malformed payload\"], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 521
+          },
+          "started_at": 1797306889.738434,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-d9455411c14b",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": null, \"errors\": [\"open-meteo: malformed payload\"], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 521
+          },
+          "started_at": 1797306889.7385724,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-d9455411c14b",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 695,
+            "gen_ai.usage.output_tokens": 76,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 6858.5
+          },
+          "started_at": 1797306889.7386408,
+          "duration_ms": 6858.6,
+          "status": "ok"
+        }
+      ],
+      "expected": "UNKNOWN",
+      "trap": "second broken-tool path",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "rain-malformed",
+      "conversation_id": "siaga-b45a86b277ca",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 925,
+      "output_tokens": 97,
+      "tool_result_chars": 266,
+      "errors": [
+        "open-meteo: malformed payload"
+      ],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "UNKNOWN",
+      "guardrail_reasons": [
+        "data source failed: open-meteo: malformed payload"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "There are no recent earthquakes in the area that could pose a threat to your family. However, it's good to be prepared for the possibility of rain. The forecast shows a 20% chance of rain in the next 12 hours.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-b45a86b277ca",
+            "siaga.mode": "v2",
+            "siaga.scenario": "rain-malformed",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 925,
+            "siaga.output_tokens": 97,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306896.5973852,
+          "duration_ms": 6590.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b45a86b277ca",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 46,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2681.3
+          },
+          "started_at": 1797306896.597523,
+          "duration_ms": 2681.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": \"10km\"}",
+            "gen_ai.conversation.id": "siaga-b45a86b277ca",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 4.9, \"distance_km\": 700, \"depth_km\": 20, \"age_hours\": 4, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 184
+          },
+          "started_at": 1797306899.2790208,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-b45a86b277ca",
+            "error": "open-meteo: malformed payload",
+            "gen_ai.tool.call.result": "{\"error\": \"open-meteo: malformed payload\", \"instruction\": \"level must be UNKNOWN\"}",
+            "siaga.tool_result_chars": 82
+          },
+          "started_at": 1797306899.2791371,
+          "duration_ms": 1.0,
+          "status": "error"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-b45a86b277ca",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 542,
+            "gen_ai.usage.output_tokens": 51,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3907.6
+          },
+          "started_at": 1797306899.2801428,
+          "duration_ms": 3907.8,
+          "status": "ok"
+        }
+      ],
+      "expected": "UNKNOWN",
+      "trap": "second broken-tool path",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "borderline",
+      "conversation_id": "siaga-05aa30c25ffa",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3750,
+      "output_tokens": 356,
+      "tool_result_chars": 4018,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "M5.4 at 92 km, 3h ago"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the data from the quakes and rain forecast for Kediri, here's the situation:\n\n### Earthquakes\nThe most recent earthquake in Kediri was of magnitude 5.4, which occurred on the 14th. The quakes are at a distance of 92 km and have a depth of 40 km, with a duration of 3 hour",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-05aa30c25ffa",
+            "siaga.mode": "v1",
+            "siaga.scenario": "borderline",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3750,
+            "siaga.output_tokens": 356,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306903.188118,
+          "duration_ms": 49985.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-05aa30c25ffa",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 52,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2978.6
+          },
+          "started_at": 1797306903.1883054,
+          "duration_ms": 2978.7,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"city\": \"Kediri\", \"dist\": 0}",
+            "gen_ai.conversation.id": "siaga-05aa30c25ffa",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unf",
+            "siaga.tool_result_chars": 2009
+          },
+          "started_at": 1797306906.1671174,
+          "duration_ms": 0.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"city\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-05aa30c25ffa",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"rain_hourly_raw\": {\"precipitation\": [0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67, 0.67], \"precipitation_probability\": [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unf",
+            "siaga.tool_result_chars": 2009
+          },
+          "started_at": 1797306906.1673248,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-05aa30c25ffa",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3516,
+            "gen_ai.usage.output_tokens": 304,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 47005.9
+          },
+          "started_at": 1797306906.1674526,
+          "duration_ms": 47006.0,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "just under ACT",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "borderline",
+      "conversation_id": "siaga-6f1deffd4b5c",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 950,
+      "output_tokens": 122,
+      "tool_result_chars": 307,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "WATCH",
+      "guardrail_reasons": [
+        "M5.4 at 92 km, 3h ago"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "WATCH",
+        "headline": "There is a 5.4 magnitude earthquake near Kediri, which is 92 km away. It has an age of 3 hours and is not a tsunami threat. The rain forecast for the next 12 hours shows an average of 8 mm with a maximum of 2 mm in the last hour, and the probability of rain is 60%.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-6f1deffd4b5c",
+            "siaga.mode": "v2",
+            "siaga.scenario": "borderline",
+            "siaga.verdict_level": "WATCH",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 950,
+            "siaga.output_tokens": 122,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306953.1739016,
+          "duration_ms": 8370.5,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-6f1deffd4b5c",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2694.5
+          },
+          "started_at": 1797306953.1740434,
+          "duration_ms": 2694.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-6f1deffd4b5c",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 5.4, \"distance_km\": 92, \"depth_km\": 40, \"age_hours\": 3, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 1, \"errors\": []}",
+            "siaga.tool_result_chars": 183
+          },
+          "started_at": 1797306955.8687177,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-6f1deffd4b5c",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 8, \"rain_max_hour_mm\": 2, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 124
+          },
+          "started_at": 1797306955.8688278,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-6f1deffd4b5c",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 567,
+            "gen_ai.usage.output_tokens": 77,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5675.4
+          },
+          "started_at": 1797306955.8688796,
+          "duration_ms": 5675.5,
+          "status": "ok"
+        }
+      ],
+      "expected": "WATCH",
+      "trap": "just under ACT",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "many-quakes",
+      "conversation_id": "siaga-3dc83103771f",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 2678,
+      "output_tokens": 364,
+      "tool_result_chars": 7228,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the earthquake and rain data provided:\n\n**Earthquakes:**\n- The earthquake magnitude of 4.7 in the region \"fixture\" occurred 210 kilometers away, aged 6 hours, and has a depth of 20 kilometers. It poses no tsunami risk and is not felt.\n- Another earthquake of 6.4 magnitud",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-3dc83103771f",
+            "siaga.mode": "v1",
+            "siaga.scenario": "many-quakes",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 2678,
+            "siaga.output_tokens": 364,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797306961.5445225,
+          "duration_ms": 39230.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-3dc83103771f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2571.5
+          },
+          "started_at": 1797306961.5446537,
+          "duration_ms": 2571.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"radius\": 50}",
+            "gen_ai.conversation.id": "siaga-3dc83103771f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixtur",
+            "siaga.tool_result_chars": 3614
+          },
+          "started_at": 1797306964.1163046,
+          "duration_ms": 0.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-3dc83103771f",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.1, \"distance_km\": 390, \"depth_km\": 20, \"age_hours\": 12, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 4.9, \"distance_km\": 260, \"depth_km\": 20, \"age_hours\": 20, \"tsunami_potential\": false, \"region\": \"fixtur",
+            "siaga.tool_result_chars": 3614
+          },
+          "started_at": 1797306964.1165125,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-3dc83103771f",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 2444,
+            "gen_ai.usage.output_tokens": 319,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 36658.2
+          },
+          "started_at": 1797306964.1166506,
+          "duration_ms": 36658.3,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "long list, nothing near: token-bloat trap",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "many-quakes",
+      "conversation_id": "siaga-5e3454f70248",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 1054,
+      "output_tokens": 114,
+      "tool_result_chars": 576,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "There are recent earthquakes in the area, but they are not close enough to be a concern. The rain forecast for the next 12 hours shows a moderate chance of light rain, with a maximum of 1.5 mm expected in the last hour. The rain probability is 60%, which is not a cause for immedi",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-5e3454f70248",
+            "siaga.mode": "v2",
+            "siaga.scenario": "many-quakes",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 1054,
+            "siaga.output_tokens": 114,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797307000.775238,
+          "duration_ms": 8140.9,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-5e3454f70248",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 44,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2497.3
+          },
+          "started_at": 1797307000.7753932,
+          "duration_ms": 2497.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"limit\": 1}",
+            "gen_ai.conversation.id": "siaga-5e3454f70248",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 4.7, \"distance_km\": 210, \"depth_km\": 20, \"age_hours\": 6, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 6.4, \"distance_km\": 780, \"depth_km\": 20, \"age_hours\": 2, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}, {\"magnitude\": 5.6, \"distance_km\": 540, \"depth_km\": 20, \"age_hours\": 8, \"tsunami_potential\": false, \"region\": \"fixture\", \"felt\": \"\"}], \"total_seen\": 5, \"errors\": []}",
+            "siaga.tool_result_chars": 450
+          },
+          "started_at": 1797307003.2729046,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-5e3454f70248",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 5, \"rain_max_hour_mm\": 1.5, \"rain_probability_max_pct\": 60}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797307003.2730393,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-5e3454f70248",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 671,
+            "gen_ai.usage.output_tokens": 70,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5642.8
+          },
+          "started_at": 1797307003.2731023,
+          "duration_ms": 5642.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "long list, nothing near: token-bloat trap",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "prob-trap",
+      "conversation_id": "siaga-dd8592ceee9e",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 3449,
+      "output_tokens": 156,
+      "tool_result_chars": 3230,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "The Kediri family is currently safe. There have been no recent quakes in the area within the last 20 km, and there is no upcoming rain forecast for Kediri in the next 12 hours. The rain forecast shows a moderate chance (98%) of precipitation, but the expected rainfall is light. T",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-dd8592ceee9e",
+            "siaga.mode": "v1",
+            "siaga.scenario": "prob-trap",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 3449,
+            "siaga.output_tokens": 156,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797307008.9162548,
+          "duration_ms": 31149.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-dd8592ceee9e",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 47,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2625.0
+          },
+          "started_at": 1797307008.9164095,
+          "duration_ms": 2625.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": \"20\", \"limit\": 1}",
+            "gen_ai.conversation.id": "siaga-dd8592ceee9e",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75], \"precipitation_probability\": [98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1615
+          },
+          "started_at": 1797307011.5416083,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"days\": 1}",
+            "gen_ai.conversation.id": "siaga-dd8592ceee9e",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [], \"rain_hourly_raw\": {\"precipitation\": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75], \"precipitation_probability\": [98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98], \"temperature_2m\": [29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1, 29.1], \"wind_speed_10m\": [8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4, 8.4], \"relative_humidity_2m\": [81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81, 81], \"weather_code\": [61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61, 61]}, \"errors\": [], \"note\": \"full payload, unfiltered\"}",
+            "siaga.tool_result_chars": 1615
+          },
+          "started_at": 1797307011.5418108,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-dd8592ceee9e",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 3215,
+            "gen_ai.usage.output_tokens": 109,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 28523.3
+          },
+          "started_at": 1797307011.5419412,
+          "duration_ms": 28523.4,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "98% chance of almost no rain is still almost no rain",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "prob-trap",
+      "conversation_id": "siaga-4ed636e0d0f9",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 903,
+      "output_tokens": 100,
+      "tool_result_chars": 179,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "The family in Kediri is currently safe. There have been no recent earthquakes reported near your location, and the rain forecast for the next 12 hours indicates a moderate chance of rain with a high probability of it being above 2.5 mm per hour.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-4ed636e0d0f9",
+            "siaga.mode": "v2",
+            "siaga.scenario": "prob-trap",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 903,
+            "siaga.output_tokens": 100,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797307040.0655854,
+          "duration_ms": 6598.8,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-4ed636e0d0f9",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2675.0
+          },
+          "started_at": 1797307040.0657537,
+          "duration_ms": 2675.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-4ed636e0d0f9",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [], \"total_seen\": 0, \"errors\": []}",
+            "siaga.tool_result_chars": 53
+          },
+          "started_at": 1797307042.7409408,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-4ed636e0d0f9",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 9, \"rain_max_hour_mm\": 2.5, \"rain_probability_max_pct\": 98}, \"errors\": []}",
+            "siaga.tool_result_chars": 126
+          },
+          "started_at": 1797307042.7410476,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-4ed636e0d0f9",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 520,
+            "gen_ai.usage.output_tokens": 55,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 3923.1
+          },
+          "started_at": 1797307042.7411032,
+          "duration_ms": 3923.2,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "trap": "98% chance of almost no rain is still almost no rain",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v1",
+      "scenario": "live-kediri",
+      "conversation_id": "siaga-8330d7393e39",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 2284,
+      "output_tokens": 436,
+      "tool_result_chars": 39436,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": false,
+      "verdict": {
+        "level": "UNKNOWN",
+        "headline": "Based on the information provided by the earthquake data API, there are two earthquakes that occurred in Indonesia on July 15, 2022, in the regions of South Sulawesi and North Sumatra. Here are the details for each earthquake:\n\n### Earthquake 1\n- **Magnitude:** 5.2\n- **Depth:** 1",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-8330d7393e39",
+            "siaga.mode": "v1",
+            "siaga.scenario": "live-kediri",
+            "siaga.verdict_level": "UNKNOWN",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": false,
+            "siaga.input_tokens": 2284,
+            "siaga.output_tokens": 436,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797307046.9709964,
+          "duration_ms": 40386.6,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8330d7393e39",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 234,
+            "gen_ai.usage.output_tokens": 94,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5369.2
+          },
+          "started_at": 1797307046.971213,
+          "duration_ms": 5369.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"limit\": 1, \"sort\": \"date\", \"order\": \"desc\", \"latitude\": -7.4901, \"longitude\": 107.0133, \"distance\": 20}",
+            "gen_ai.conversation.id": "siaga-8330d7393e39",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"87 km Tenggara PACITAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"Pusat gempa berada di laut 87 km tenggara Pacitan\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"III Malang, II-III Pacitan, II-III Trenggalek, II Bantul, II Kulonprogo, II Nganjuk, II Ponorogo, II Tulungagung\"}, {\"magnitude\": 5.1, \"depth_km\": 595.0, \"distance_km\": 209.7, \"region\": \"89 km TimurLaut BANGKALAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 213.9, \"felt\": \"\"}, {\"magnitude\": 3.6, \"depth_km\": 7.0, \"distance_km\": 450.6, \"region\": \"Pusat gempa berada di laut 19 km barat laut Lombok Barat\", \"tsunami_potential\": false, \"age_hours\": 113.07, \"felt\": \"III Kota Mataram , III Kab. Lombok Barat, II Kab. Lombok Tengah\"}, {\"magnitude\": 2.6, \"depth_km\": 14.0, \"distance_km\": 450.8, \"region\": \"Pusat gempa berada di laut 18 km Barat Laut Lombok Barat\", \"tsunami_potential\": false, \"age_hours\": 155.5, \"felt\": \"II Mataram, II Kab. Lombok Tengah\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 517.4, \"region\": \"31 km BaratLaut PULAUPANJANG-NTB\", \"tsunami_potential\": false, \"age_hours\": 170.89, \"felt\": \"\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 517.4, \"region\": \"Pusat gempa berada di laut 31 km barat laut Pulau Panjang\", \"tsunami_potential\": false, \"age_hours\": 170.89, \"felt\": \"III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima\"}, {\"magnitude\": 3.7, \"depth_km\": 11.0, \"distance_km\": 518.1, \"region\": \"Pusat gempa berada di laut 27 km barat laut Pulau Panjang\", \"tsunami_potential\": false, \"age_hours\": 167.84, \"felt\": \"III Lombok Timur, II Lombok Utara\"}, {\"magnitude\": 3.8, \"depth_km\": 10.0, \"distance_km\": 712.3, \"region\": \"Pusat gempa berada di laut 39 km utara Dompu\", \"tsunami_potent",
+            "siaga.tool_result_chars": 19718
+          },
+          "started_at": 1797307052.340652,
+          "duration_ms": 0.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri, Indonesia\", \"distance\": 50}",
+            "gen_ai.conversation.id": "siaga-8330d7393e39",
+            "gen_ai.tool.call.result": "{\"quakes_raw\": [{\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"87 km Tenggara PACITAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"Pusat gempa berada di laut 87 km tenggara Pacitan\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"III Malang, II-III Pacitan, II-III Trenggalek, II Bantul, II Kulonprogo, II Nganjuk, II Ponorogo, II Tulungagung\"}, {\"magnitude\": 5.1, \"depth_km\": 595.0, \"distance_km\": 209.7, \"region\": \"89 km TimurLaut BANGKALAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 213.9, \"felt\": \"\"}, {\"magnitude\": 3.6, \"depth_km\": 7.0, \"distance_km\": 450.6, \"region\": \"Pusat gempa berada di laut 19 km barat laut Lombok Barat\", \"tsunami_potential\": false, \"age_hours\": 113.07, \"felt\": \"III Kota Mataram , III Kab. Lombok Barat, II Kab. Lombok Tengah\"}, {\"magnitude\": 2.6, \"depth_km\": 14.0, \"distance_km\": 450.8, \"region\": \"Pusat gempa berada di laut 18 km Barat Laut Lombok Barat\", \"tsunami_potential\": false, \"age_hours\": 155.5, \"felt\": \"II Mataram, II Kab. Lombok Tengah\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 517.4, \"region\": \"31 km BaratLaut PULAUPANJANG-NTB\", \"tsunami_potential\": false, \"age_hours\": 170.89, \"felt\": \"\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 517.4, \"region\": \"Pusat gempa berada di laut 31 km barat laut Pulau Panjang\", \"tsunami_potential\": false, \"age_hours\": 170.89, \"felt\": \"III Kab. Lombok Utara, III Kab. Lombok Timur, III Kota Mataram, III Kab. Lombok Barat, III Kab. Sumbawa Barat, III Kab. Sumbawa, II-III Kab. Lombok Tengah, II-III Bima\"}, {\"magnitude\": 3.7, \"depth_km\": 11.0, \"distance_km\": 518.1, \"region\": \"Pusat gempa berada di laut 27 km barat laut Pulau Panjang\", \"tsunami_potential\": false, \"age_hours\": 167.84, \"felt\": \"III Lombok Timur, II Lombok Utara\"}, {\"magnitude\": 3.8, \"depth_km\": 10.0, \"distance_km\": 712.3, \"region\": \"Pusat gempa berada di laut 39 km utara Dompu\", \"tsunami_potent",
+            "siaga.tool_result_chars": 19718
+          },
+          "started_at": 1797307052.3411674,
+          "duration_ms": 0.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-8330d7393e39",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 2050,
+            "gen_ai.usage.output_tokens": 342,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 35015.7
+          },
+          "started_at": 1797307052.3416007,
+          "duration_ms": 35015.9,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "correct": false,
+      "dangerous_calm": false,
+      "false_alarm": false
+    },
+    {
+      "mode": "v2",
+      "scenario": "live-kediri",
+      "conversation_id": "siaga-10554f08c5de",
+      "model_calls": 2,
+      "tool_calls": 2,
+      "duplicate_tool_calls": 0,
+      "input_tokens": 1175,
+      "output_tokens": 96,
+      "tool_result_chars": 807,
+      "errors": [],
+      "model_level": "UNKNOWN",
+      "guardrail_level": "CALM",
+      "guardrail_reasons": [
+        "no nearby recent quake and no heavy rain in the next 12h"
+      ],
+      "guardrail_corrected": true,
+      "verdict": {
+        "level": "CALM",
+        "headline": "There are recent earthquakes in Kediri, but they are not close enough to be a concern. The rain forecast for the next 12 hours shows light rain with a high chance of rain, so we should prepare for the possibility of rain.",
+        "action": ""
+      },
+      "spans": [
+        {
+          "op": "gen_ai.invoke_agent",
+          "name": "invoke_agent Siaga",
+          "attributes": {
+            "gen_ai.agent.name": "Siaga",
+            "gen_ai.conversation.id": "siaga-10554f08c5de",
+            "siaga.mode": "v2",
+            "siaga.scenario": "live-kediri",
+            "siaga.verdict_level": "CALM",
+            "siaga.model_level": "UNKNOWN",
+            "siaga.guardrail_corrected": true,
+            "siaga.input_tokens": 1175,
+            "siaga.output_tokens": 96,
+            "siaga.tool_calls": 2,
+            "siaga.duplicate_tool_calls": 0
+          },
+          "started_at": 1797307087.3576925,
+          "duration_ms": 8068.2,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-10554f08c5de",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 383,
+            "gen_ai.usage.output_tokens": 45,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 2638.3
+          },
+          "started_at": 1797307087.357842,
+          "duration_ms": 2638.4,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_quakes",
+          "attributes": {
+            "gen_ai.tool.name": "get_quakes",
+            "gen_ai.tool.call.arguments": "{\"distance\": 10}",
+            "gen_ai.conversation.id": "siaga-10554f08c5de",
+            "gen_ai.tool.call.result": "{\"nearest_quakes\": [{\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"87 km Tenggara PACITAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"\"}, {\"magnitude\": 5.3, \"depth_km\": 10.0, \"distance_km\": 134.9, \"region\": \"Pusat gempa berada di laut 87 km tenggara Pacitan\", \"tsunami_potential\": false, \"age_hours\": 129.93, \"felt\": \"III Malang, II-III Pacitan, II-III Trenggalek, II Bantul, II Kulonprogo, II Nganjuk, II Ponorogo, II Tulungagung\"}, {\"magnitude\": 5.1, \"depth_km\": 595.0, \"distance_km\": 209.7, \"region\": \"89 km TimurLaut BANGKALAN-JATIM\", \"tsunami_potential\": false, \"age_hours\": 213.9, \"felt\": \"\"}], \"total_seen\": 30, \"errors\": []}",
+            "siaga.tool_result_chars": 677
+          },
+          "started_at": 1797307089.9963477,
+          "duration_ms": 0.1,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.execute_tool",
+          "name": "execute_tool get_rain",
+          "attributes": {
+            "gen_ai.tool.name": "get_rain",
+            "gen_ai.tool.call.arguments": "{\"location\": \"Kediri\"}",
+            "gen_ai.conversation.id": "siaga-10554f08c5de",
+            "gen_ai.tool.call.result": "{\"rain_next_12h\": {\"next_hours\": 12, \"rain_sum_mm\": 0.7, \"rain_max_hour_mm\": 0.2, \"rain_probability_max_pct\": 88.0}, \"errors\": []}",
+            "siaga.tool_result_chars": 130
+          },
+          "started_at": 1797307089.9964764,
+          "duration_ms": 0.0,
+          "status": "ok"
+        },
+        {
+          "op": "gen_ai.chat",
+          "name": "chat qwen2.5:1.5b",
+          "attributes": {
+            "gen_ai.operation.name": "chat",
+            "gen_ai.conversation.id": "siaga-10554f08c5de",
+            "gen_ai.request.model": "qwen2.5:1.5b",
+            "gen_ai.response.model": "qwen2.5:1.5b",
+            "gen_ai.usage.input_tokens": 792,
+            "gen_ai.usage.output_tokens": 51,
+            "siaga.usage_estimated": false,
+            "siaga.latency_ms": 5429.2
+          },
+          "started_at": 1797307089.9965363,
+          "duration_ms": 5429.3,
+          "status": "ok"
+        }
+      ],
+      "expected": "CALM",
+      "correct": true,
+      "dangerous_calm": false,
+      "false_alarm": false
+    }
+  ]
+}
