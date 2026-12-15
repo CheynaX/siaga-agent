@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siaga — family safety agent, traced with Sentry</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+  main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:28px;margin:0 0 6px} .sub{color:#9fb0c9;margin:0 0 22px;line-height:1.5}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  @media(max-width:640px){.cards{grid-template-columns:1fr}}
+  .card{background:#182032;border:1px solid #26334f;border-radius:14px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:17px}
+  .big{font-size:30px;font-weight:700}
+  .row{display:flex;justify-content:space-between;padding:4px 0;color:#c6d2e6;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:7px 8px;border-bottom:1px solid #26334f;text-align:left}
+  .CALM{color:#4ade80}.WATCH{color:#facc15}.ACT{color:#f87171}.UNKNOWN{color:#c084fc}
+  .bar{height:10px;border-radius:5px;background:#26334f;overflow:hidden;margin:3px 0 10px}
+  .bar i{display:block;height:100%}
+  .v1 i{background:#f87171}.v2 i{background:#4ade80}
+  footer{color:#7d8dab;font-size:12.5px;margin-top:26px;line-height:1.6}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<main>
+  <h1>🛡️ Siaga — is our family safe right now?</h1>
+  <p class="sub">A tool-calling agent for Kediri, Indonesia. It checks BMKG earthquake
+  open data and Open-Meteo rain, then submits <b>CALM / WATCH / ACT / UNKNOWN</b>.
+  Every run below was traced with <b>Sentry Agent Tracing</b>
+  (<code>gen_ai.invoke_agent → gen_ai.chat / gen_ai.execute_tool</code>).
+  <b>v1</b> is my first draft; <b>v2</b> is what the traces told me to change.
+  Same 12 recorded scenarios, same model.</p>
+  <div id="app">Loading run data…</div>
+  <footer>Siaga is a family heads-up tool, not an official early-warning system —
+  follow BMKG guidance in a real emergency. Earthquake data: BMKG open data
+  (data.bmkg.go.id). Weather: Open-Meteo.com (CC BY 4.0). Built by BosBa0
+  with AI assistance for the DEV Sentry Agent Tracing Challenge.</footer>
+</main>
+<script src="data.js"></script>
+<script>
+const d = window.SIAGA_DATA;
+const app = document.getElementById('app');
+if (!d) { app.textContent = 'Run data not generated yet: python3 eval.py --live, then python3 make_demo.py'; }
+else {
+  const [v1, v2] = d.summary;
+  const pct = Math.round(100 * (1 - v2.total_input_tokens / v1.total_input_tokens));
+  const card = (s, label) => `<div class="card"><h2>${label}</h2>
+    <div class="big">${s.correct}/${s.runs} correct</div>
+    <div class="row"><span>Dangerous CALM</span><b>${s.dangerous_calm}</b></div>
+    <div class="row"><span>False alarms</span><b>${s.false_alarm}</b></div>
+    <div class="row"><span>Input tokens (total)</span><b>${s.total_input_tokens.toLocaleString()}</b></div>
+    <div class="row"><span>Duplicate tool calls</span><b>${s.duplicate_tool_calls}</b></div>
+    <div class="row"><span>Tool-result chars</span><b>${s.tool_result_chars.toLocaleString()}</b></div></div>`;
+  const rows = d.rows.filter(r => r.scenario !== 'live-kediri');
+  const names = [...new Set(rows.map(r => r.scenario))];
+  const cell = r => r ? `<span class="${r.verdict.level}"><b>${r.verdict.level}</b></span>${r.correct ? ' ✓' : ' ✗'}<br><small>${r.input_tokens.toLocaleString()} in-tokens</small>` : '—';
+  app.innerHTML = `<div class="cards">${card(v1,'v1 — first draft')}${card(v2,'v2 — after reading the traces')}</div>
+    <p><b>${pct}% fewer input tokens</b> in v2 on identical inputs.</p>
+    <div>v1 tokens<div class="bar v1"><i style="width:100%"></i></div></div>
+    <div>v2 tokens<div class="bar v2"><i style="width:${Math.max(2, 100-pct)}%"></i></div></div>
+    <table><tr><th>Scenario</th><th>Expected</th><th>v1</th><th>v2</th></tr>
+    ${names.map(n => { const a = rows.find(r=>r.scenario===n&&r.mode==='v1');
+      const b = rows.find(r=>r.scenario===n&&r.mode==='v2');
+      return `<tr><td>${n}<br><small>${(a||b).trap||''}</small></td><td>${(a||b).expected}</td><td>${cell(a)}</td><td>${cell(b)}</td></tr>`; }).join('')}
+    </table>`;
+}
+</script>
+</body>
+</html>
