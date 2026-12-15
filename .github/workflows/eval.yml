@@ -1,0 +1,54 @@
+name: Siaga traced eval (v1 vs v2)
+
+# Runs the 12-scenario eval plus one live BMKG/Open-Meteo run, traced to
+# Sentry Agent Tracing, and commits runs/results.json + docs/data.js back.
+# Model: local Ollama qwen2.5:1.5b (open-weight, no API key).
+# Requires repository secret SENTRY_DSN.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Sentry SDK
+        run: pip install -r requirements.txt
+
+      - name: Install Ollama and pull model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:11434/api/tags && break
+            sleep 2
+          done
+          ollama pull qwen2.5:1.5b
+
+      - name: Run traced eval
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          LLM_BASE_URL: http://localhost:11434/v1
+          LLM_MODEL: qwen2.5:1.5b
+        run: |
+          test -n "$SENTRY_DSN" || { echo "SENTRY_DSN secret missing"; exit 1; }
+          python3 eval.py --live
+          python3 make_demo.py
+
+      - name: Commit results
+        run: |
+          git config user.name "BosBa0"
+          git config user.email "cryptopely@gmail.com"
+          git add -f runs/results.json docs/data.js
+          git commit -m "Traced eval results: v1 vs v2 (Sentry Agent Tracing)" || echo "nothing to commit"
+          git push
