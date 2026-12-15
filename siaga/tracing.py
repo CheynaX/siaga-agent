@@ -42,6 +42,10 @@ def init_sentry() -> bool:
 def set_conversation(conversation_id: str) -> None:
     if sentry_sdk is not None and os.environ.get("SENTRY_DSN"):
         try:
+            sentry_sdk.new_trace()  # one trace per run, not per process
+        except Exception:
+            pass
+        try:
             sentry_sdk.ai.set_conversation_id(conversation_id)
         except Exception:
             pass
@@ -55,17 +59,20 @@ def span(op: str, name: str, attributes: dict | None = None):
     LOCAL_SPANS.append(record)
     sentry_span = None
     if sentry_sdk is not None and os.environ.get("SENTRY_DSN"):
-        sentry_span = sentry_sdk.start_span(name=name, attributes={"sentry.op": op})
-        sentry_span.__enter__()
+        # sentry-sdk 3.x: start_span(name=..., attributes={...}); the op
+        # travels as the "sentry.op" attribute (no op= kwarg anymore).
+        attrs = {"sentry.op": op}
         for k, v in record["attributes"].items():
-            sentry_span.set_attribute(k, v if isinstance(v, (str, int, float, bool)) else json.dumps(v))
+            attrs[k] = v if isinstance(v, (str, int, float, bool)) else json.dumps(v)
+        sentry_span = sentry_sdk.start_span(name=name, attributes=attrs)
+        sentry_span.__enter__()
     try:
         yield record
     except Exception as exc:
         record["status"] = "error"
         record["attributes"]["error"] = f"{type(exc).__name__}: {exc}"
         if sentry_span is not None:
-            sentry_span.status = "error"
+            sentry_span.set_attribute("error.type", type(exc).__name__)
         raise
     finally:
         record["duration_ms"] = round((time.time() - record["started_at"]) * 1000, 1)
